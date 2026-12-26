@@ -1,0 +1,30 @@
+#!/bin/sh
+# Plays the saved battle without a window and draws the map with each range. Needs the modkit and the mod in the game
+# folder, and the modkit's gtctl on PATH. Look at the pictures: SHOT-0.png is the whole battle.
+# Usage: [GTCTL=PATH] tests/battle SHOT
+set -eu
+gt=${GTCTL:-gtctl}
+trap '"$gt" stop' EXIT
+
+"$gt" stop
+"$gt" run >/dev/null
+"$gt" wait --engine 'Load time [0-9.]+ seconds' -t 300 >/dev/null
+"$gt" wait --all 'mod minimap.dll: loaded' -t 60 >/dev/null
+sleep 3
+for range in 0 1 2 3; do
+    "$gt" shot "$1-$range.png"
+    "$gt" cmd key 0xbe >/dev/null # the period key: the next range
+    sleep 1
+done
+"$gt" cmd key 0xbc >/dev/null # the comma key hides the map
+sleep 1
+"$gt" shot "$1-hidden.png"
+if "$gt" wait --all 'minimap.dll is switched off' -t 1 >/dev/null 2>&1; then
+    echo "FAIL the mod crashed"
+    exit 1
+fi
+[ "$(cksum <"$1-3.png")" != "$(cksum <"$1-hidden.png")" ] || {
+    echo "FAIL the map does not hide"
+    exit 1
+}
+echo "ok   the map draws every range"
