@@ -18,8 +18,8 @@ Mod for Graviteam Tactics: Tunisia 1943 and Mius-Front that shows the battle on 
 
 ## Requirements
 
-- Graviteam Tactics: Tunisia 1943 or Mius-Front from Steam. Tested on Linux with Proton; not tested on Windows yet.
-- [Graviteam Tactics Modkit](https://github.com/MattFor/graviteam-tactics-modkit) 1.3.0 or later, which loads the mod.
+- Graviteam Tactics: Tunisia 1943 or Mius-Front from Steam. Tested on Windows 11 and on Linux with Proton.
+- [Graviteam Tactics Modkit](https://github.com/MattFor/graviteam-tactics-modkit) 1.3.1 or later, which loads the mod.
 
 ## Install
 
