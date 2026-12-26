@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- The map needs a sixth of the time in each frame.
+- The mod needs the modkit 1.3.0 or later.
+
 ## [1.0.0] - 12:49 CET 26-12-2026
 
 ### Added
