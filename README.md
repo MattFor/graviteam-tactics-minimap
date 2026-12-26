@@ -11,9 +11,9 @@ Mod for Graviteam Tactics: Tunisia 1943 and Mius-Front that shows the battle on 
 ## Features
 
 - The ground with its slopes, a grid with a scale, and what the camera sees. North is up.
-- Your vehicles, guns and soldiers, with the direction of each hull and turret.
-- Units of the other side, only as far as your side sees them. An outline is the last known place.
-- The whole battle, or 2000 m, 1000 m or 500 m around your unit.
+- Friendly vehicles, guns and soldiers, with the direction of each hull and turret.
+- Enemy units, only as far as the friendly side sees them. An outline is the last known place.
+- The whole battle, or 2000 m, 1000 m or 500 m around the unit in use.
 - It has its own page of options: corner, size, range, soldiers and keys.
 
 ## Requirements
@@ -35,7 +35,7 @@ unzip graviteam-tactics-minimap.zip
 On Windows, extract both zips into the game folder and start the game as usual.
 
 On Linux, set the Steam launch options to `WINEDLLOVERRIDES="dinput8,dbghelp=n,b" %command%` for the first start.
-The modkit then saves this setting, and you can clear the launch options.
+The modkit then saves this setting. After that, the launch options can be empty again.
 
 ## Usage
 
@@ -45,16 +45,16 @@ The modkit then saves this setting, and you can clear the launch options.
 | `.`      | The next range: the whole battle, 2000 m, 1000 m, 500 m       |
 | `Insert` | Options of all mods. The page `Minimap` has those of this mod |
 
-| Mark            | Meaning                                                                 |
-|-----------------|-------------------------------------------------------------------------|
-| Green           | Your side. A bar is a vehicle or a gun with its turret, a dot a soldier |
-| Red             | The other side                                                          |
-| Red outline     | A vehicle that your side heard or saw before, at its last known place   |
-| White           | The unit you drive with Direct Control                                  |
-| Black           | A wreck                                                                 |
-| Two white lines | What the camera sees                                                    |
+| Mark            | Meaning                                                                |
+|-----------------|------------------------------------------------------------------------|
+| Green           | Friendly. A bar is a vehicle or a gun with its turret, a dot a soldier |
+| Red             | The other side                                                         |
+| Red outline     | An enemy vehicle, heard or seen before, at its last known place        |
+| White           | The unit under Direct Control                                          |
+| Black           | A wreck                                                                |
+| Two white lines | What the camera sees                                                   |
 
-A smaller range follows the unit you drive, or the camera. The map does not show the goals of the battle.
+A smaller range follows the unit under Direct Control, or the camera. The map does not show the goals of the battle.
 
 ## Building
 
