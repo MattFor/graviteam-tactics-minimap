@@ -11,7 +11,7 @@ extern "C"
 {
 #endif
 
-#define GTM_API_VERSION 3
+#define GTM_API_VERSION 4
 
 	// An engine message handler. message + 0x08 is its name, message + 0x10 the time step of "tick" and "ctrl_tick".
 	typedef void ( *gtm_message_fn )( void* object, void* message, void* user );
@@ -424,6 +424,9 @@ extern "C"
 
 		// The weapons of a vehicle that load now are ready at once.
 		int ( *vehicle_reload )( void* vehicle );
+
+		// Since version 4. Many filled rectangles of one colour, each x, y, width, height. Much faster than draw_rect for each.
+		void ( *draw_rects )( const float ( *rects )[4], int count, uint32_t argb );
 	} gtm_api;
 
 	// Called once on the game's main thread after the engine has started. Return 0 to stay loaded.

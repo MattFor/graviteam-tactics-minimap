@@ -73,20 +73,27 @@ namespace
 		}
 		survey();
 		gt->draw_rect( x0, y0, side, side, colours[4] );
-		for ( int row = 0; row < known; ++row )
+		static float rects[cells * cells][4];
+		for ( int tone = 0; tone < ( int )std::size( colours ); ++tone ) // one call for each colour: single rectangles took 3 ms
 		{
-			float bottom = std::min( screen_y( low + ( float )row * step ), y0 + side ), top = std::max( screen_y( low + ( float )( row + 1 ) * step ), y0 );
-			for ( int from = 0, to; from < cells; from = to )
+			int count = 0;
+			for ( int row = 0; row < known && tone != 4; ++row )
 			{
-				for ( to = from + 1; to < cells && shade[row][to] == shade[row][from]; ++to )
+				float bottom = std::min( screen_y( low + ( float )row * step ), y0 + side ), top = std::max( screen_y( low + ( float )( row + 1 ) * step ), y0 );
+				for ( int from = 0, to; from < cells; from = to )
 				{
-				}
-				float a = std::max( screen_x( left + ( float )from * step ), x0 ), b = std::min( screen_x( left + ( float )to * step ), x0 + side );
-				if ( shade[row][from] != 4 && b > a && bottom > top )
-				{
-					gt->draw_rect( a, top, b - a, bottom - top, colours[shade[row][from]] );
+					for ( to = from + 1; to < cells && shade[row][to] == shade[row][from]; ++to )
+					{
+					}
+					float a = std::max( screen_x( left + ( float )from * step ), x0 ), b = std::min( screen_x( left + ( float )to * step ), x0 + side );
+					if ( shade[row][from] == tone && b > a && bottom > top )
+					{
+						float* rect = rects[count++];
+						rect[0] = a, rect[1] = top, rect[2] = b - a, rect[3] = bottom - top;
+					}
 				}
 			}
+			gt->draw_rects( rects, count, colours[tone] );
 		}
 	}
 
@@ -252,9 +259,9 @@ namespace
 
 int gtm_mod_init( const gtm_api* api )
 {
-	if ( api->version < 3 )
+	if ( api->version < 4 )
 	{
-		api->log( "minimap: this mod needs the modkit 1.2.0 or later" );
+		api->log( "minimap: this mod needs the modkit 1.3.0 or later" );
 		return 1;
 	}
 	gt = api;
