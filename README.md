@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/MattFor/graviteam-tactics-minimap)](https://github.com/MattFor/graviteam-tactics-minimap/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Mod for Graviteam Tactics: Tunisia 1943 and Mius-Front that shows the battle on a small map in a corner of the screen.
+Mod for Graviteam Tactics and Steel Armor: Blaze of War that shows the battle on a small map in a corner of the screen.
 
 ![Four views of the minimap: a battle with the map in the corner, the whole battle with a known enemy tank, a platoon in the 500 m range, and the options](docs/images/showcase.png)
 
@@ -18,8 +18,8 @@ Mod for Graviteam Tactics: Tunisia 1943 and Mius-Front that shows the battle on 
 
 ## Requirements
 
-- Graviteam Tactics: Tunisia 1943 or Mius-Front from Steam. Tested on Windows 11 and on Linux with Proton.
-- [Graviteam Tactics Modkit](https://github.com/MattFor/graviteam-tactics-modkit) 1.3.1 or later, which loads the mod.
+- Tunisia 1943, Mius-Front or Steel Armor from Steam, on Windows 11 or on Linux with Proton.
+- [Graviteam Tactics Modkit](https://github.com/MattFor/graviteam-tactics-modkit) 1.4.0 or later, which loads the mod.
 
 ## Install
 
@@ -34,8 +34,10 @@ unzip graviteam-tactics-minimap.zip
 
 On Windows, extract both zips into the game folder and start the game as usual.
 
-On Linux, set the Steam launch options to `WINEDLLOVERRIDES="dinput8,dbghelp=n,b" %command%` for the first start.
-The modkit saves this setting. Then clear the launch options.
+Steel Armor needs the two zips with `-steel-armor` in the name. It is tested on Linux only.
+
+On Linux, set the Steam launch options to `WINEDLLOVERRIDES="dinput8,dbghelp,x3daudio1_7=n,b" %command%`
+for the first start. The modkit saves this setting. Then clear them.
 
 ## Usage
 
@@ -58,7 +60,7 @@ A smaller range follows the unit under Direct Control, or the camera. The map do
 
 ## Building
 
-It needs CMake and MinGW-w64. `src/gtmod.h` is a copy of the modkit's header.
+With CMake and MinGW-w64. For Steel Armor: preset `mingw32`, folder `build32`.
 
 ```sh
 cmake --preset mingw && cmake --build --preset mingw

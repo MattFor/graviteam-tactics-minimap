@@ -191,13 +191,15 @@ namespace
 			return;
 		}
 		float s = ( float )h / 1080, gap = 20 * s;
-		int   at   = ( int )set.corner; // top right, bottom right, top left, bottom left
-		side       = set.size * s;
-		x0         = at < 2 ? ( float )w - gap - side : gap;
-		y0         = at % 2 ? ( float )h - gap - side : gap + 45 * s; // under the buttons of the game
-		float all  = std::max( area[2] - area[0], area[3] - area[1] );
-		float want = widths[std::clamp( ( int )set.range, 0, ( int )std::size( widths ) - 1 )];
-		metres     = want > 0 ? std::min( want, all ) : all;
+		int   at = ( int )set.corner; // top right, bottom right, top left, bottom left
+		side     = set.size * s;
+		x0       = at < 2 ? ( float )w - gap - side : gap;
+		// clear of the game's own bars: Steel Armor, the 32-bit game, has a compass at the top and buttons at the bottom
+		constexpr bool armor = sizeof( void* ) == 4;
+		y0                   = at % 2 ? ( float )h - gap - side - ( armor ? 50 * s : 0 ) : gap + ( armor ? 75 : 45 ) * s;
+		float all            = std::max( area[2] - area[0], area[3] - area[1] );
+		float want           = widths[std::clamp( ( int )set.range, 0, ( int )std::size( widths ) - 1 )];
+		metres               = want > 0 ? std::min( want, all ) : all;
 
 		// a part of the map follows the unit the player has, or the camera
 		float             middle[3] = { eye[0], 0, eye[2] };
