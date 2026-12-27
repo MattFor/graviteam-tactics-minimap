@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.2.0] - 02:09 CET 27-12-2026
 
 ### Added
 
@@ -22,5 +22,6 @@
 - Four ranges: the whole battle, 2000 m, 1000 m and 500 m.
 - A page in the options menu of the mods for the corner, the size, the range, the soldiers and the keys.
 
+[1.2.0]: https://github.com/MattFor/graviteam-tactics-minimap/releases/tag/v1.2.0
 [1.1.0]: https://github.com/MattFor/graviteam-tactics-minimap/releases/tag/v1.1.0
 [1.0.0]: https://github.com/MattFor/graviteam-tactics-minimap/releases/tag/v1.0.0
