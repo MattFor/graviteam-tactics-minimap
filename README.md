@@ -6,7 +6,7 @@
 
 Mod for Graviteam Tactics and Steel Armor: Blaze of War that shows the battle on a small map in a corner of the screen.
 
-![Four views of the minimap: a battle with the map in the corner, the whole battle with a known enemy tank, a platoon in the 500 m range, and the options](docs/images/showcase.png)
+![Four views of the minimap: an attack with the map in the corner, the map from near, a T-34 platoon in Mius-Front, and the options](docs/images/showcase.png)
 
 ## Features
 
