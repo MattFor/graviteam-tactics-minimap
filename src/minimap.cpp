@@ -25,9 +25,13 @@ namespace
 
 	// The ground: a grid of shades that follows the middle of the map in steps of one cell.
 	const int cells = 56;
-	uint8_t   shade[cells][cells]; // 0 darkest
-	int       known;               // rows that are ready
-	float     area[4], left, low, step;
+	struct plot
+	{
+		uint8_t shade[cells][cells]; // 0 darkest
+		float   left, low, step;     // step 0: nothing yet
+	} shown, next;                   // the old ground stays on the map until the next one is ready
+	int   known = cells;             // rows of the next one that are ready
+	float area[4];
 
 	float x0, y0, side; // the map on the screen
 	float min_x, min_z, metres;
@@ -50,15 +54,24 @@ namespace
 	// Light from the north-west shows the slopes. A few rows a frame: all at once would be felt.
 	void survey()
 	{
+		if ( known == cells )
+		{
+			return;
+		}
+		float step = next.step;
 		for ( int rows = 0; known < cells && rows < 8; ++known, ++rows )
 		{
 			for ( int i = 0; i < cells; ++i )
 			{
-				float x = left + ( ( float )i + 0.5f ) * step, z = low + ( ( float )known + 0.5f ) * step;
-				float slope_x   = ( gt->ground_height( x + step / 2, z ) - gt->ground_height( x - step / 2, z ) ) / step;
-				float slope_z   = ( gt->ground_height( x, z + step / 2 ) - gt->ground_height( x, z - step / 2 ) ) / step;
-				shade[known][i] = ( uint8_t )std::clamp( 4.5f + ( slope_x - slope_z ) * 45, 0.0f, 8.0f );
+				float x = next.left + ( ( float )i + 0.5f ) * step, z = next.low + ( ( float )known + 0.5f ) * step;
+				float slope_x        = ( gt->ground_height( x + step / 2, z ) - gt->ground_height( x - step / 2, z ) ) / step;
+				float slope_z        = ( gt->ground_height( x, z + step / 2 ) - gt->ground_height( x, z - step / 2 ) ) / step;
+				next.shade[known][i] = ( uint8_t )std::clamp( 4.5f + ( slope_x - slope_z ) * 45, 0.0f, 8.0f );
 			}
+		}
+		if ( known == cells )
+		{
+			shown = next;
 		}
 	}
 
@@ -67,17 +80,18 @@ namespace
 		static const uint32_t colours[] = { 0xe6383a2e, 0xe6404234, 0xe6494a3b, 0xe6525342, 0xe65b5b49, 0xe6656451, 0xe6706e5a, 0xe67c7964, 0xe6898570 };
 		float                 now       = metres / ( cells - 1 ); // one cell more than fits, so that a step does not show a gap
 		float                 west = floorf( min_x / now ) * now, south = floorf( min_z / now ) * now;
-		if ( now != step || west != left || south != low )
+		if ( known == cells && ( now != next.step || west != next.left || south != next.low ) )
 		{
-			left = west, low = south, step = now, known = 0;
+			next.left = west, next.low = south, next.step = now, known = 0;
 		}
 		survey();
+		const auto& [shade, left, low, step] = shown;
 		gt->draw_rect( x0, y0, side, side, colours[4] );
 		static float rects[cells * cells][4];
 		for ( int tone = 0; tone < ( int )std::size( colours ); ++tone ) // one call for each colour: single rectangles took 3 ms
 		{
 			int count = 0;
-			for ( int row = 0; row < known && tone != 4; ++row )
+			for ( int row = 0; row < cells && tone != 4; ++row )
 			{
 				float bottom = std::min( screen_y( low + ( float )row * step ), y0 + side ), top = std::max( screen_y( low + ( float )( row + 1 ) * step ), y0 );
 				for ( int from = 0, to; from < cells; from = to )
@@ -172,7 +186,7 @@ namespace
 	{
 		if ( !gt->in_battle() )
 		{
-			known = 0; // the next battle can have other ground in the same area
+			known = cells, shown.step = next.step = 0; // the next battle can have other ground in the same area
 			return;
 		}
 		if ( gt->key_pressed( ( int )set.toggle ) )

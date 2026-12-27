@@ -34,7 +34,7 @@ unzip graviteam-tactics-minimap.zip
 
 On Windows, extract both zips into the game folder and start the game as usual.
 
-Steel Armor needs the two zips with `-steel-armor` in the name. It is tested on Linux only.
+Steel Armor needs the two zips with `-steel-armor` in the name.
 
 On Linux, set the Steam launch options to `WINEDLLOVERRIDES="dinput8,dbghelp,x3daudio1_7=n,b" %command%`
 for the first start. The modkit saves this setting. Then clear them.

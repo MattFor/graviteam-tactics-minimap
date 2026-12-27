@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- The ground stays on the minimap while the map moves along with a unit. Before, it disappeared for a moment at each step.
+
 ## [1.2.0] - 02:09 CET 27-12-2026
 
 ### Added
